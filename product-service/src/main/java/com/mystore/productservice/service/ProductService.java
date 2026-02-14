@@ -1,6 +1,9 @@
 package com.mystore.productservice.service;
 
+import com.mystore.productservice.dto.ProductCreateRequest;
+import com.mystore.productservice.dto.ProductUpdateRequest;
 import com.mystore.productservice.exception.ProductNotFoundException;
+import com.mystore.productservice.mapper.ProductMapper;
 import com.mystore.productservice.model.Product;
 import com.mystore.productservice.repository.ProductRepository;
 import org.springframework.stereotype.Service;
@@ -15,8 +18,8 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
-    public Product createProduct(Product product){
-        return productRepository.save(product); //returns saved product with generated ID and timestamps
+    public Product createProduct(ProductCreateRequest product){        
+        return productRepository.save(ProductMapper.toEntity(product)); //returns saved product with generated ID and timestamps
     }
     
     public Product getProductById(Long id){
@@ -24,7 +27,8 @@ public class ProductService {
                                 .orElseThrow(()->new ProductNotFoundException("Product not found with id: " + id));
     }
 
-    public Product updateProduct(Long id, Product product){
+    public Product updateProduct(Long id, ProductUpdateRequest product){
+        
         Product existingProduct = getProductById(id);
         if(product.getName() != null ) existingProduct.setName(product.getName());
         if(product.getDescription() != null) existingProduct.setDescription(product.getDescription());
