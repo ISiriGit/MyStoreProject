@@ -1,11 +1,17 @@
 package com.mystore.productservice.service;
 
 import com.mystore.productservice.dto.ProductCreateRequest;
+import com.mystore.productservice.dto.ProductFilterRequest;
 import com.mystore.productservice.dto.ProductUpdateRequest;
 import com.mystore.productservice.exception.ProductNotFoundException;
 import com.mystore.productservice.mapper.ProductMapper;
 import com.mystore.productservice.model.Product;
 import com.mystore.productservice.repository.ProductRepository;
+import com.mystore.productservice.specification.ProductSpecifications;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -42,7 +48,12 @@ public class ProductService {
         productRepository.delete(product);
     }
 
-    public List<Product> getAllProducts(){
-        return productRepository.findAll();
+    public Page<Product> getAllProducts(
+           ProductFilterRequest filter,
+            Pageable pageable) {
+
+        Specification<Product> spec = ProductSpecifications.filterBy(filter);
+
+        return productRepository.findAll(spec, pageable);
     }
 }

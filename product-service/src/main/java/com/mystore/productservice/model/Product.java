@@ -24,6 +24,12 @@ public class Product {
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    
+    @Column(nullable = false)
+    private String category;
+
+    @Column(nullable = false)
+    private String brand;
 
     @PrePersist
     protected void onCreate() {

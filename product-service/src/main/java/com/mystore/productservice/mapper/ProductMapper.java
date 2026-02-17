@@ -12,6 +12,7 @@ public class ProductMapper {
         product.setDescription(request.getDescription());
         product.setPrice(request.getPrice());
         product.setQuantity(request.getQuantity());
+        product.setCategory(request.getCategory()); // Set category to null for now, as it's not included in the ProductCreateRequest DTO
         return product;
     }
 
@@ -23,6 +24,8 @@ public class ProductMapper {
         response.setDescription(product.getDescription());
         response.setPrice(product.getPrice());
         response.setQuantity(product.getQuantity());
+        response.setCategory(product.getCategory());
+        response.setBrand(product.getBrand());
         response.setCreatedAt(product.getCreatedAt());
         response.setUpdatedAt(product.getUpdatedAt());
 

@@ -20,4 +20,10 @@ public class ProductCreateRequest {
     @NotNull(message = "Quantity cannot be null")
     @PositiveOrZero(message = "Quantity cannot be negative")
     private Integer quantity;
+
+    @NotBlank(message = "Category cannot be empty")
+    private String category;
+
+    @NotBlank(message = "Brand cannot be empty")
+    private String brand;
 }
