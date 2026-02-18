@@ -3,6 +3,7 @@ package com.mystore.productservice.controller;
 import com.mystore.productservice.dto.PageResponse;
 import com.mystore.productservice.dto.ProductCreateRequest;
 import com.mystore.productservice.dto.ProductFilterRequest;
+import com.mystore.productservice.dto.ProductOrderView;
 import com.mystore.productservice.dto.ProductResponse;
 import com.mystore.productservice.dto.ProductUpdateRequest;
 import com.mystore.productservice.mapper.ProductMapper;
@@ -92,5 +93,21 @@ public class ProductController {
         response.setLast(pages.isLast());   
         return new ResponseEntity<PageResponse>(response,HttpStatus.OK);
     }
-
+    @PostMapping("/bulk")
+    public ResponseEntity<List<ProductOrderView>> getProductsByIds(
+            @RequestBody List<Long> ids) {
+    
+        List<Product> products = productService.getProductsByIds(ids);
+    
+        List<ProductOrderView> response = products.stream().map(
+            (product)->{
+                ProductOrderView dto = new ProductOrderView();
+                dto.setId(product.getId());
+                dto.setName(product.getName());
+                dto.setPrice(product.getPrice());
+                dto.setQuantity(product.getQuantity());
+                return dto;
+            }).toList();
+        return ResponseEntity.ok(response);
+    }    
 }

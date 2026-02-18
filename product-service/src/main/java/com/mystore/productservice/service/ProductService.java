@@ -56,4 +56,9 @@ public class ProductService {
 
         return productRepository.findAll(spec, pageable);
     }
+
+    public List<Product> getProductsByIds(List<Long> ids) {
+        return productRepository.findAllById(ids);
+    }
+    
 }
